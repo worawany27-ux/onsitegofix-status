@@ -12,7 +12,7 @@
 body{min-height:100vh;display:flex;flex-direction:column;background:#f1f4f7;color:#213046;font-family:'Noto Sans Thai',system-ui,sans-serif;line-height:1.45}
 input,button{font:inherit}
 :focus-visible{outline:3px solid #f5b400;outline-offset:2px}
-.hero{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:64px 16px 104px;color:#fff;background-color:#10245b;background-image:linear-gradient(rgba(10,26,69,.38),rgba(10,26,69,.38)),url(hero.jpg);background-size:cover;background-position:50% 40%}
+.hero{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:64px 16px 104px;color:#fff;background-color:#10245b;background-image:linear-gradient(rgba(10,26,69,.38),rgba(10,26,69,.38)),url(hero.jpg);background-size:cover;background-position:50% 40%}
 .searched .hero{flex-grow:0;padding:48px 16px 56px}
 h1{font-size:clamp(38px,5vw,68px);font-weight:900;line-height:1.25;text-align:center}
 form{width:100%;max-width:760px;display:flex;gap:8px;padding:8px;background:#fff;border-radius:22px;box-shadow:0 18px 44px rgba(5,14,40,.4)}
@@ -44,9 +44,79 @@ li.on::before{background:#238148}
 .done .dot{border-color:#238148;background:#238148}
 .now .dot{border-color:#10245b}
 li small{white-space:pre-line;font-size:13px;font-weight:400;color:#5b6a80}
+.hero{min-height:400px}
+.board{width:100%;max-width:1240px;margin:0 auto;padding:40px 16px 64px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.board>*{grid-column:1/-1}
+.board h2{font-size:22px;font-weight:900;line-height:1.35;color:#10245b}
+.month{font-size:28px}
+.panel{background:#fff;border-radius:22px;box-shadow:0 10px 28px rgba(16,36,91,.08);padding:24px;display:flex;flex-direction:column;gap:20px;min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0;gap:1px;background:#d9e2ec;overflow:hidden}
+.kpis div{background:#fff;padding:22px 20px}
+.kpis dt{font-size:15px;font-weight:700;color:#4c5b71}
+.kpis dd{margin:0}
+.kpis .big{font-size:32px;font-weight:900;line-height:1.35;color:#10245b;white-space:nowrap}
+.kpis .sub{font-size:14px;color:#5b6a80}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.seg{display:flex;padding:4px;border-radius:14px;background:#eaf0f6}
+.seg button{min-height:40px;padding:0 16px;border-radius:11px;background:none;color:#4c5b71;font-size:15px}
+.seg button[aria-pressed=true]{background:#fff;color:#10245b;box-shadow:0 2px 6px rgba(16,36,91,.14)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;font-weight:700}
+.key span{display:flex;align-items:center;gap:7px}
+.key i,.sum i{width:11px;height:11px;border-radius:50%;flex:none}
+.done-c{background:#238148}.cannot_fix-c{background:#e39a00}.cannot_access-c{background:#8b95a5}.cancel-c{background:#c93636}
+.plot{overflow-x:auto}
+.bars{position:relative;display:flex;align-items:flex-end;gap:4px;height:310px;min-width:640px;border-bottom:1px solid #b9c5d3}
+.bars.week{min-width:0}
+.avg{position:absolute;left:0;right:0;border-top:1.5px dashed #4c5b71;pointer-events:none}
+.avg span{position:absolute;right:0;bottom:3px;padding:0 6px;border-radius:6px;background:#fff;font-size:13px;font-weight:700;color:#4c5b71}
+.bar{position:relative;flex:1 1 0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;border-radius:6px 6px 0 0}
+.bar.off{background:#f1f4f7}
+.bar:hover,.bar:focus-visible{background:#e4eaf5}
+.bar b{font-size:13px;margin-bottom:4px}
+.bar i{width:min(22px,76%);margin-bottom:2px;border-radius:2px}
+.bar b+i{border-radius:4px 4px 2px 2px}
+.bar i:last-child{margin-bottom:0}
+.days{display:flex;gap:4px;min-width:640px;padding-top:6px;font-size:13px;color:#4c5b71;text-align:center}
+.days.week{min-width:0}
+.days span{flex:1 1 0}
+.tip{position:fixed;z-index:9;pointer-events:none;padding:10px 14px;border-radius:12px;background:#10245b;color:#fff;font-size:14px;white-space:pre-line}
+.donut{position:relative;width:200px;margin:0 auto}
+.donut p{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#4c5b71}
+.donut strong{font-size:38px;font-weight:900;line-height:1.2;color:#10245b}
+.sum{list-style:none;padding:0;margin:0;display:block}
+.sum li{display:flex;flex-direction:row;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #d9e2ec;font-size:16px;color:#213046;text-align:left}
+.sum li::before{display:none}
+.sum b{margin-left:auto}
+.rows{display:flex;flex-direction:column}
+.row{padding:14px 0;border-top:1px solid #d9e2ec;display:flex;flex-direction:column;gap:8px}
+.row:first-child{border-top:0;padding-top:0}
+.row header{display:flex;gap:12px;align-items:baseline;font-size:17px;font-weight:800}
+.row header b{margin-left:auto;white-space:nowrap}
+.row header em{font-style:normal;font-size:15px;font-weight:700;color:#4c5b71;white-space:nowrap;margin-left:auto}
+.row p{font-size:14px;color:#4c5b71;overflow-wrap:anywhere}
+.track{display:flex;gap:2px;height:12px;border-radius:4px;background:#eaf0f6;overflow:hidden}
+#map{height:400px;border-radius:16px;z-index:0}
+@media(min-width:1000px){
+body{display:grid;grid-template-columns:minmax(340px,28%) minmax(0,1fr);align-items:start}
+.side{position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;background:linear-gradient(rgba(10,26,69,.38),rgba(10,26,69,.38)),#10245b url(hero.jpg) 50%/cover}
+.side .hero,.searched .side .hero{background:none;min-height:0;flex:1 0 auto;padding:40px 24px}
+.searched .side .hero{flex:none;padding-bottom:0}
+.side h1{font-size:40px}
+.side main{padding:24px}
+.side .msg{color:#fff}
+.side .card{flex-direction:column}
+.side .state,.side .info{flex:none;padding:24px;gap:20px}
+.side .state h2{font-size:30px}
+.side .info h3{font-size:20px}
+.side .info p{font-size:16px}
+}
+@media(min-width:1280px){.w8{grid-column:span 8}.w7{grid-column:span 7}.w5{grid-column:span 5}.w4{grid-column:span 4}}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis div{padding:16px}.kpis .big{font-size:26px}.panel{padding:20px}.kpis.panel{padding:0}.hero{min-height:340px}}
 </style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body>
+<div class="side">
 <header class="hero">
 <h1>เช็กสถานะซ่อม</h1>
 <form id="form">
@@ -56,6 +126,23 @@ li small{white-space:pre-line;font-size:13px;font-weight:400;color:#5b6a80}
 </form>
 </header>
 <main id="out" aria-live="polite" hidden></main>
+</div>
+<section>
+<h2 class="msg" id="wait">กำลังโหลด</h2>
+<div class="board" id="board" hidden>
+<h2 class="month" id="month"></h2>
+<dl class="panel kpis" id="kpis"></dl>
+<div class="panel w8">
+<div class="top"><h2>งานแต่ละวัน</h2><div class="seg"><button type="button" id="byDay" aria-pressed="true">รายวัน</button><button type="button" id="byWeek" aria-pressed="false">รายสัปดาห์</button></div></div>
+<div class="key" id="key"></div>
+<div class="plot"><div class="bars" id="bars"></div><div class="days" id="days"></div></div>
+</div>
+<div class="panel w4"><h2>สรุปผลงาน</h2><div class="donut" id="donut"></div><ul class="sum" id="sum"></ul></div>
+<div class="panel w7"><h2>งานของช่างแต่ละคน</h2><div class="rows" id="techs"></div></div>
+<div class="panel w5"><h2>งานตามภาค</h2><div class="rows" id="regions"></div></div>
+<div class="panel"><h2>ช่างที่กำลังทำงาน</h2><div id="map"></div><div class="rows" id="live"></div></div>
+</div>
+</section>
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbxlABLxLyTpIoBdgfV2b87LUm_vg_U0eadN8MXv-ivgQ9wDWt2wgbKlEsbgwI4ALY1q/exec';
 const STEPS = [['รับเรื่อง', 'requestedAt'], ['ช่างรับงาน', 'acceptedAt'], ['กำลังซ่อม', 'visitAt'], ['เสร็จแล้ว', 'doneAt']];
@@ -177,6 +264,208 @@ async function search(raw) {
 form.addEventListener('submit', (e) => { e.preventDefault(); search(input.value); });
 const first = new URLSearchParams(location.search).get('case');
 if (first) { input.value = first; search(first); }
+// ---------- ภาพรวมงานเดือนนี้ (ข้อมูลเดียวกับ mtn-onsite-dashboard.pages.dev) ----------
+const DASH_URL = 'https://script.google.com/macros/s/AKfycby3gOi3GovdeI56SH6tDXwVPgCJwsgyW3R5rIwvRnoVrbaaIdz16wI6E87GlA7HHQyQaw/exec?action=dashboardData';
+const RESULTS = [['done', 'ซ่อมเสร็จ'], ['cannot_fix', 'ทำไม่ได้'], ['cannot_access', 'เข้าหน้างานไม่ได้'], ['cancel', 'ยกเลิก']];
+const $ = (id) => document.getElementById(id);
+const sum = (list, f) => list.reduce((t, x) => t + (Number(f(x)) || 0), 0);
+const num = (n, digits) => Number(n).toLocaleString('en-US', { minimumFractionDigits: digits || 0, maximumFractionDigits: digits || 0 });
+const day = (iso) => new Date(iso + 'T00:00:00');
+const countBy = (list, f) => list.reduce((m, x) => m.set(f(x), (m.get(f(x)) || 0) + 1), new Map());
+const byCount = (m) => [...m].sort((a, b) => b[1] - a[1]);
+
+// เคสที่ไปหลายครั้งนับเป็น 1 งาน และใช้ผลของครั้งล่าสุด
+function latestJobs(visits) {
+  const m = new Map();
+  visits.forEach((v) => { if (!m.has(v.caseId) || v.ts > m.get(v.caseId).ts) m.set(v.caseId, v); });
+  return [...m.values()];
+}
+
+function dot(result) { return el('i', result + '-c'); }
+
+// วันจันทร์-ศุกร์ของเดือน นับถึงวันนี้
+function workdays(d) {
+  const last = d.month === d.today.slice(0, 7) ? +d.today.slice(8) : new Date(+d.month.slice(0, 4), +d.month.slice(5), 0).getDate();
+  let n = 0;
+  for (let i = 1; i <= last; i++) if (day(d.month + '-' + String(i).padStart(2, '0')).getDay() % 6) n++;
+  return n;
+}
+
+function drawKpis(d, jobs) {
+  const v = d.visits, rated = v.filter((x) => x.stars > 0), timed = v.filter((x) => x.minutes > 0);
+  const perDay = v.length / (workdays(d) || 1);
+  const rows = [
+    ['งานทั้งหมด', num(jobs.length), 'งาน'],
+    ['เข้าหน้างาน', num(v.length), 'ครั้ง เฉลี่ย ' + num(perDay, 1) + ' ต่อวัน'],
+    ['เวลาต่อครั้ง', num(timed.length ? sum(timed, (x) => x.minutes) / timed.length : 0), 'นาที'],
+    ['คะแนนลูกค้า', rated.length ? num(sum(rated, (x) => x.stars) / rated.length, 1) + ' ★' : '-', 'จาก ' + rated.length + ' ครั้ง'],
+  ];
+  $('kpis').replaceChildren(...rows.map(([name, big, sub]) => {
+    const box = el('div');
+    box.append(el('dt', '', name), el('dd', 'big', big), el('dd', 'sub', sub));
+    return box;
+  }));
+}
+
+function drawBars(d, weekly) {
+  const year = +d.month.slice(0, 4), month = +d.month.slice(5), total = new Date(year, month, 0).getDate(), groups = [];
+  for (let i = 1; i <= total; i++) {
+    const date = new Date(year, month - 1, i), iso = d.month + '-' + String(i).padStart(2, '0');
+    const list = d.visits.filter((v) => v.d === iso);
+    if (!weekly) groups.push({ from: i, to: i, off: date.getDay() % 6 === 0, list });
+    else {
+      if (!groups.length || date.getDay() === 1) groups.push({ from: i, to: i, list: [] });
+      const g = groups[groups.length - 1];
+      g.to = i;
+      g.list.push(...list);
+    }
+  }
+  const max = Math.max(1, ...groups.map((g) => g.list.length)), mon = new Date(year, month - 1, 1).toLocaleDateString('th-TH', { month: 'short' });
+  const label = (g) => (g.from === g.to ? g.from : g.from + '-' + g.to);
+  $('bars').className = 'bars' + (weekly ? ' week' : '');
+  $('days').className = 'days' + (weekly ? ' week' : '');
+  $('days').replaceChildren(...groups.map((g) => el('span', '', String(label(g)))));
+  $('bars').replaceChildren(...groups.map((g) => {
+    const bar = el('div', 'bar' + (g.off ? ' off' : '')), n = countBy(g.list, (v) => v.result);
+    const parts = RESULTS.filter(([k]) => n.get(k));
+    if (!g.list.length) return bar;
+    bar.append(el('b', '', String(g.list.length)));
+    parts.slice().reverse().forEach(([k]) => {
+      const seg = dot(k);
+      seg.style.height = (n.get(k) / max) * 265 + 'px';
+      bar.append(seg);
+    });
+    const text = label(g) + ' ' + mon + '\n' + parts.map(([k, name]) => name + ' ' + n.get(k)).join('\n');
+    bar.tabIndex = 0;
+    bar.setAttribute('role', 'img');
+    bar.setAttribute('aria-label', text.replace(/\n/g, ' '));
+    const open = () => {
+      const r = bar.getBoundingClientRect();
+      close();
+      const tip = el('div', 'tip', text);
+      document.body.append(tip);
+      tip.style.left = Math.max(8, Math.min(innerWidth - tip.offsetWidth - 8, r.left + r.width / 2 - tip.offsetWidth / 2)) + 'px';
+      tip.style.top = Math.max(8, r.top - tip.offsetHeight + 20) + 'px';
+    };
+    const close = () => document.querySelectorAll('.tip').forEach((t) => t.remove());
+    bar.addEventListener('mouseenter', open);
+    bar.addEventListener('focus', open);
+    bar.addEventListener('mouseleave', close);
+    bar.addEventListener('blur', close);
+    return bar;
+  }));
+  const mean = d.visits.length / (workdays(d) || 1);
+  if (weekly || !mean) return;
+  const line = el('div', 'avg');
+  line.style.bottom = (mean / max) * 265 + 'px';
+  line.append(el('span', '', 'เฉลี่ย ' + num(mean, 1)));
+  $('bars').append(line);
+}
+
+function drawSummary(jobs) {
+  const n = countBy(jobs, (v) => v.result), ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
+  const colors = { done: '#238148', cannot_fix: '#e39a00', cannot_access: '#8b95a5', cancel: '#c93636' }, C = 2 * Math.PI * 40;
+  const shown = RESULTS.filter(([k]) => n.get(k));
+  svg.setAttribute('viewBox', '0 0 100 100');
+  svg.setAttribute('aria-hidden', 'true');
+  let at = 0;
+  shown.forEach(([k]) => {
+    const len = (n.get(k) / jobs.length) * C, c = document.createElementNS(ns, 'circle'), gap = shown.length > 1 ? 1 : 0;
+    const a = { cx: 50, cy: 50, r: 40, fill: 'none', stroke: colors[k], 'stroke-width': 15, 'stroke-dasharray': Math.max(.5, len - gap) + ' ' + C, 'stroke-dashoffset': -at, transform: 'rotate(-90 50 50)' };
+    Object.keys(a).forEach((x) => c.setAttribute(x, a[x]));
+    svg.append(c);
+    at += len;
+  });
+  const mid = el('p');
+  mid.append(el('strong', '', (jobs.length ? Math.round(((n.get('done') || 0) / jobs.length) * 100) : 0) + '%'), 'ซ่อมเสร็จ');
+  $('donut').replaceChildren(svg, mid);
+  $('sum').replaceChildren(...RESULTS.map(([k, name]) => {
+    const li = el('li');
+    li.append(dot(k), name, el('b', '', String(n.get(k) || 0)));
+    return li;
+  }));
+}
+
+function row(name, right, extra) {
+  const r = el('div', 'row'), h = el('header');
+  h.append(el('span', '', name));
+  if (extra) h.append(el('em', '', extra));
+  if (right) h.append(el('b', '', right));
+  r.append(h);
+  return r;
+}
+
+function drawTechs(d, jobs) {
+  const went = (v, t) => v.owner === t.id || v.team.includes(t.id);
+  const list = d.technicians.map((t) => ({ t, jobs: jobs.filter((v) => went(v, t)), rated: d.visits.filter((v) => went(v, t) && v.stars > 0) }))
+    .filter((x) => x.jobs.length).sort((a, b) => b.jobs.length - a.jobs.length);
+  const max = Math.max(1, ...list.map((x) => x.jobs.length));
+  $('techs').replaceChildren(...list.map((x) => {
+    const r = row(x.t.name, x.jobs.length + ' งาน'), track = el('div', 'track'), n = countBy(x.jobs, (v) => v.result);
+    const parts = RESULTS.filter(([k]) => n.get(k));
+    parts.forEach(([k]) => { const s = dot(k); s.style.cssText = 'height:100%;border-radius:0;width:' + (n.get(k) / max) * 100 + '%'; track.append(s); });
+    const words = parts.map(([k, name]) => name + ' ' + n.get(k));
+    if (x.rated.length) words.push('★ ' + num(sum(x.rated, (v) => v.stars) / x.rated.length, 1));
+    r.append(track, el('p', '', words.join(' · ')));
+    return r;
+  }));
+}
+
+function drawRegions(d, jobs) {
+  $('regions').replaceChildren(...byCount(countBy(jobs, (v) => v.region)).map(([region, count]) => {
+    const inside = jobs.filter((v) => v.region === region);
+    const r = row(region || 'ไม่ระบุภาค', count + ' งาน');
+    r.append(el('p', '', byCount(countBy(inside, (v) => (region && v.province) || v.branch)).map(([name, n]) => name + ' ' + n).join(' · ')));
+    return r;
+  }));
+}
+
+function drawLive(d) {
+  const list = d.working, spots = list.filter((w) => w.lat && w.lng);
+  $('live').replaceChildren(...(list.length ? list.map((w) => {
+    const r = row(w.techs.join(', '), '', 'เริ่ม ' + w.since);
+    r.append(el('p', '', w.branch + ' · ' + w.caseId));
+    return r;
+  }) : [el('p', '', 'ตอนนี้ไม่มีงานที่กำลังทำ')]));
+  $('map').hidden = !spots.length;
+  if (!spots.length) return;
+  const lib = el('script');
+  lib.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+  lib.onerror = () => { $('map').hidden = true; };
+  lib.onload = () => {
+    const map = L.map('map', { scrollWheelZoom: false });
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(map);
+    spots.forEach((w) => {
+      const words = el('div');
+      words.append(el('strong', '', w.branch), el('div', '', w.techs.join(', ') + ' · เริ่ม ' + w.since));
+      L.marker([w.lat, w.lng], { alt: w.branch }).addTo(map).bindPopup(words);
+    });
+    map.fitBounds(spots.map((w) => [w.lat, w.lng]), { maxZoom: 13, padding: [50, 50] });
+  };
+  document.head.append(lib);
+}
+
+async function loadBoard() {
+  const res = await (await fetch(DASH_URL)).json();
+  if (!res.success) throw new Error('dashboard');
+  const d = res.data, jobs = latestJobs(d.visits);
+  $('month').textContent = 'งานเดือน' + day(d.month + '-01').toLocaleDateString('th-TH', { month: 'long', year: 'numeric' });
+  $('key').replaceChildren(...RESULTS.map(([k, name]) => { const s = el('span'); s.append(dot(k), name); return s; }));
+  $('wait').hidden = true;
+  $('board').hidden = false;
+  drawKpis(d, jobs);
+  drawBars(d, false);
+  drawSummary(jobs);
+  drawTechs(d, jobs);
+  drawRegions(d, jobs);
+  drawLive(d);
+  [['byDay', false], ['byWeek', true]].forEach(([id, weekly]) => $(id).addEventListener('click', () => {
+    $('byDay').setAttribute('aria-pressed', String(!weekly));
+    $('byWeek').setAttribute('aria-pressed', String(weekly));
+    drawBars(d, weekly);
+  }));
+}
+loadBoard().catch(() => { $('wait').textContent = 'โหลดข้อมูลไม่ได้'; });
 </script>
 </body>
 </html>
